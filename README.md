@@ -46,6 +46,8 @@ Documentación y prueba de los endpoints con Swagger: http://localhost:8080/swag
 
 ### CIERRES DE CAJA - ALEJO ALMIRON - https://github.com/pacinimati/TPGrupalOO2Hito2Grupo01/pull/20
 
+### UNIDAD DE VENTA - RODRIGO MERCADO - https://github.com/pacinimati/TPGrupalOO2Hito2Grupo01/pull/21
+
 ## Requisitos
 
 - JDK 17
