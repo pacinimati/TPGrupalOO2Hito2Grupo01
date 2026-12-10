@@ -24,6 +24,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -76,7 +77,50 @@ public class UnidadVentaRestController {
     @ApiResponse(responseCode = "400", description = "Datos inválidos o reglas de negocio incumplidas",
             content = @Content(array = @ArraySchema(schema = @Schema(implementation = ErrorCampoDTO.class))))
     @ApiResponse(responseCode = "404", description = "No existe el festival indicado", content = @Content)
-    public ResponseEntity<?> registrar(@Valid @RequestBody RegistroUnidadDTO registro) {
+    public ResponseEntity<?> registrar(
+            @Valid @RequestBody
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                    description = "Datos del responsable y de la unidad de venta",
+                    required = true,
+                    content = @Content(
+                            mediaType = MediaType.APPLICATION_JSON_VALUE,
+                            schema = @Schema(implementation = RegistroUnidadDTO.class),
+                            examples = {
+                                    @ExampleObject(name = "Food Truck", value = """
+                                            {
+                                              "usuario": "resp.ana",
+                                              "contrasenia": "Clave123",
+                                              "nombre": "Ana",
+                                              "apellido": "Gonzalez",
+                                              "dni": 30123456,
+                                              "fechaNacimiento": "1990-06-15",
+                                              "nombreComercial": "Food Truck",
+                                              "superficieM2": 20.0,
+                                              "codigoUnico": "NRP1345125",
+                                              "festivalId": 1,
+                                              "tipo": "FOOD_TRUCK",
+                                              "patente": "AB123CD"
+                                            }
+                                            """),
+                                    @ExampleObject(name = "Puesto Desarmable", value = """
+                                            {
+                                              "usuario": "resp.lucíaF",
+                                              "contrasenia": "Clave123",
+                                              "nombre": "Lucía",
+                                              "apellido": "Fernández",
+                                              "dni": 32987654,
+                                              "fechaNacimiento": "1992-08-14",
+                                              "nombreComercial": "Puesto de pastas",
+                                              "superficieM2": 20.0,
+                                              "codigoUnico": "NRP1345126",
+                                              "festivalId": 1,
+                                              "tipo": "PUESTO_DESARMABLE",
+                                              "carpasComponen": 2,
+                                              "tiempoMontaje": 30
+                                            }
+                                            """)
+                            }))
+            RegistroUnidadDTO registro) {
         List<ErrorCampoDTO> errores = unidadVentaService.validarReglasDeNegocio(registro);
         if (!errores.isEmpty()) {
             return ResponseEntity.badRequest().body(errores);
